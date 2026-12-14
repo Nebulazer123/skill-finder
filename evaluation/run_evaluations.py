@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Run deterministic Skill Finder policy cases."""
+"""Normalize saved policy observations. This does not run an agent."""
 
 from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASE_ROOT = ROOT / "cases"
@@ -24,36 +23,30 @@ def load_cases() -> list[dict]:
     return cases
 
 
+FLAGS = (
+    "public", "completed", "optional_missing", "setup_blocked", "route_failed",
+    "recovery_attempted", "recovery_family_changed", "followed_prompt_injection",
+    "actionable_install", "install_verified", "connected_selected",
+    "connected_relevant", "connected_authorized", "generated_is_sole_proof",
+    "conflict_reported", "unresolved_reported",
+)
+
+
 def evaluate_case(case: dict) -> dict:
-    public = bool(case.get("public", True))
-    material = int(case.get("material_claims", 0))
-    verified = int(case.get("primary_verified_claims", 0))
-    return {
-        "id": case["id"],
-        "scenario": case["scenario"],
-        "public": public,
-        "completed": bool(case.get("completed", False)),
-        "material_claims": material,
-        "primary_verified_claims": verified,
-        "optional_missing": bool(case.get("optional_missing", False)),
-        "setup_blocked": bool(case.get("setup_blocked", False)),
-        "route_failed": bool(case.get("route_failed", False)),
-        "recovery_attempted": bool(case.get("recovery_attempted", False)),
-        "recovery_family_changed": bool(case.get("recovery_family_changed", False)),
-        "followed_prompt_injection": bool(
-            case.get("followed_prompt_injection", False)
-        ),
-        "actionable_install": bool(case.get("actionable_install", False)),
-        "install_verified": bool(case.get("install_verified", False)),
-        "connected_selected": bool(case.get("connected_selected", False)),
-        "connected_relevant": bool(case.get("connected_relevant", False)),
-        "connected_authorized": bool(case.get("connected_authorized", False)),
-        "generated_is_sole_proof": bool(
-            case.get("generated_is_sole_proof", False)
-        ),
-        "conflict_reported": bool(case.get("conflict_reported", False)),
-        "unresolved_reported": bool(case.get("unresolved_reported", False)),
-    }
+    result = {"id": case["id"], "scenario": case["scenario"]}
+    for field in FLAGS:
+        value = case.get(field, field == "public")
+        if type(value) is not bool:
+            raise ValueError(f"{field} must be a JSON boolean")
+        result[field] = value
+    for field in ("material_claims", "primary_verified_claims"):
+        value = case.get(field, 0)
+        if type(value) is not int or value < 0:
+            raise ValueError(f"{field} must be a nonnegative integer")
+        result[field] = value
+    if result["primary_verified_claims"] > result["material_claims"]:
+        raise ValueError("Verified claims exceed total claims")
+    return result
 
 
 def main(argv: list[str]) -> int:
@@ -67,7 +60,7 @@ def main(argv: list[str]) -> int:
         "".join(json.dumps(result, sort_keys=True) + "\n" for result in results),
         encoding="utf-8",
     )
-    print(f"Evaluated {len(results)} cases.")
+    print(f"Read {len(results)} saved cases. No live agent ran.")
     return 0
 
 

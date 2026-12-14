@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-
+from math import isfinite
 
 WEIGHTS = {
     "task_fit": 30,
@@ -30,7 +30,7 @@ class CandidateScore:
 
     def __post_init__(self) -> None:
         for value in self.__dict__.values():
-            if value < 0 or value > 1:
+            if not 0 <= value <= 1:
                 raise ValueError("criterion values must be between 0 and 1")
 
     @classmethod
@@ -53,11 +53,17 @@ def score_candidate(
     source_family_count: int,
     unresolved_material_conflict: bool,
 ) -> ScoreResult:
+    if not isfinite(supported_weight):
+        raise ValueError("supported_weight must be finite")
+    if not isinstance(source_family_count, int) or source_family_count < 0:
+        raise ValueError("source_family_count must be a nonnegative integer")
     fit = round(
         sum(getattr(score, key) * weight for key, weight in WEIGHTS.items()),
         1,
     )
     coverage = round(max(0.0, min(100.0, supported_weight)), 1)
+    if not coverage or not source_family_count:
+        return ScoreResult(fit, coverage, 0.0)
     confidence = fit * 0.45 + coverage * 0.35
     if primary_verified:
         confidence += 10

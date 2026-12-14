@@ -19,7 +19,7 @@ def request_json(
     max_bytes: int = DEFAULT_MAX_RESPONSE_BYTES,
 ) -> dict:
     body = None
-    headers = {"Accept": "application/json", "User-Agent": "skill-finder/1.3.0"}
+    headers = {"Accept": "application/json", "User-Agent": "skill-finder/1.4.0"}
     if payload is not None:
         body = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"

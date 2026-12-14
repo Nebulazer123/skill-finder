@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
-
+from datetime import datetime, timezone
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE_SCRIPTS = ROOT / "skills" / "skill-finder" / "scripts"
@@ -96,6 +95,32 @@ class LedgerTests(unittest.TestCase):
 
 
 class ScoringTests(unittest.TestCase):
+    def test_no_evidence_means_no_confidence_even_with_perfect_fit(self):
+        from skill_finder_engine.scoring import CandidateScore, score_candidate
+
+        for weight, families in ((0, 0), (0, 3), (100, 0)):
+            with self.subTest(weight=weight, families=families):
+                result = score_candidate(
+                    CandidateScore.full(), supported_weight=weight,
+                    primary_verified=False, source_family_count=families,
+                    unresolved_material_conflict=False,
+                )
+                self.assertEqual(result.confidence, 0)
+                self.assertEqual(result.fit_score, 100)
+
+    def test_nonfinite_inputs_cannot_create_confidence(self):
+        from dataclasses import replace
+
+        from skill_finder_engine.scoring import CandidateScore, score_candidate
+
+        for value in (float("nan"), float("inf"), -float("inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                replace(CandidateScore.full(), task_fit=value)
+            with self.subTest(weight=value), self.assertRaises(ValueError):
+                score_candidate(CandidateScore.full(), supported_weight=value,
+                                primary_verified=True, source_family_count=2,
+                                unresolved_material_conflict=False)
+
     def test_fit_coverage_and_confidence_are_separate(self):
         from skill_finder_engine.scoring import CandidateScore, score_candidate
 
@@ -143,6 +168,23 @@ class ReportingTests(unittest.TestCase):
         ).render()
         self.assertIn("Install command: not verified", report)
         self.assertNotIn("`npm install example`", report)
+
+    def test_decision_and_tradeoff_precede_setup_and_empty_sections_are_hidden(self):
+        from skill_finder_engine.reporting import RecommendationReport
+
+        report = RecommendationReport(
+            recommendation="Review the existing README.",
+            near_miss="Generate a draft only for an empty repo.",
+            install_command="example --install", install_command_verified=True,
+        ).render()
+        self.assertLess(report.index("Review the existing"), report.index("Generate"))
+        self.assertLess(report.index("Generate"), report.index("example --install"))
+        self.assertNotIn("None.", report)
+        self.assertNotIn("Unresolved", report)
+        partial = RecommendationReport("Provisional", unresolved_lines=("No license",),
+                                       confidence_rationale="Only one source").render()
+        self.assertIn("No license", partial)
+        self.assertIn("Only one source", partial)
 
     def test_deep_run_writes_complete_bundle(self):
         from skill_finder_engine.reporting import write_run_bundle

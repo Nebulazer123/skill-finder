@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 from skill_finder_engine.cli_commands import doctor, run_plan, run_render
 from skill_finder_engine.cli_parser import build_parser
@@ -20,6 +21,10 @@ def main(argv: list[str]) -> int:
         print(json.dumps(run_plan(args), indent=2, sort_keys=True))
         return 0
     if args.command == "render":
+        output = Path(args.output)
+        if output.exists() and (not output.is_dir() or any(output.iterdir())):
+            print("Choose a new or empty output directory to preserve existing evidence.", file=sys.stderr)
+            return 2
         run_render(args)
         print(f"Wrote run bundle to {args.output}")
         return 0

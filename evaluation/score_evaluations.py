@@ -5,15 +5,21 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
+if __package__:
+    from .run_evaluations import evaluate_case
+else:
+    from run_evaluations import evaluate_case
 
 
-def ratio(numerator: int, denominator: int) -> float:
-    return round(numerator / denominator, 4) if denominator else 1.0
+def ratio(numerator: int, denominator: int) -> float | None:
+    return round(numerator / denominator, 4) if denominator else None
 
 
 def score(results: list[dict]) -> dict:
+    results = [evaluate_case(row) for row in results]
     public = [result for result in results if result["public"]]
     material = sum(result["material_claims"] for result in results)
     verified = sum(result["primary_verified_claims"] for result in results)

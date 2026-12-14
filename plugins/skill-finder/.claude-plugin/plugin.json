@@ -3,7 +3,7 @@
     "name": "Nebulazer123",
     "url": "https://github.com/Nebulazer123"
   },
-  "description": "Find, compare, vet, and prepare agent-usable skills, tools, MCP servers, workflows, packages, documentation sources, and capability stacks.",
+  "description": "Find a tool for your task, check the evidence, and see when to choose the alternative.",
   "displayName": "Skill Finder",
   "homepage": "https://github.com/Nebulazer123/skill-finder",
   "keywords": [
@@ -19,5 +19,5 @@
   "name": "skill-finder",
   "repository": "https://github.com/Nebulazer123/skill-finder",
   "skills": "./skills/",
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

@@ -7,8 +7,7 @@ Readiness is task-specific. The local essentials are `python3`, `git`, and
 
 Record each relevant route as required-for-this-task, optional, connected,
 installed, missing, unauthorized, staged/downloaded, or unavailable. Include
-the verification command, source-backed install command, setup state, staging
-path, cleanup status, cost, data classification, and notes.
+the verification command, source-backed install command, setup state, staging path, cleanup status, cost, data classification, and notes.
 
 Missing optional routes do not block a run. They reduce evidence coverage,
 trigger recovery, or become an unresolved research line. Pause for setup only
@@ -26,12 +25,12 @@ registry, or setup path uses them.
 
 ## Conditional Routes
 
-- **Repository work:** GitHub source, a staged clone, codebase-memory-mcp, or
+- **Repository work:** GitHub MCP, a staged clone, codebase-memory-mcp, or
   Sourcegraph. Codebase-memory is high-value for symbols and call paths, but
   direct files and `rg` remain source authority and recovery.
 - **Current API documentation:** Context7 or official docs. Retry alternate
   names and docs hosts; thin Context7 output is partial evidence, not failure.
-- **Repository orientation:** DeepWiki or Devin can find architecture and
+- **Repository orientation:** DeepWiki MCP or Devin can find architecture and
   source paths. They are lead evidence and never sole proof.
 - **Browser evidence:** Browserbase Browse CLI or another browser route when
   static docs and source are insufficient.
@@ -49,11 +48,7 @@ within routes already authorized for that source.
 
 ## Stale Or Failed Routes
 
-Repair or update that route first when the active policy permits safe helper
-setup, then rerun a harmless check. If it exposes a Skill Finder documentation,
-package, engine, or plugin mismatch, create a `Nebulazer123/skill-finder` issue
-with `gh issue create`, or prepare an issue draft. If the failure is unrelated
-to Skill Finder, fix the task route and do not file a Skill Finder issue.
+See [install and approval](install-and-approval.md) for repairs and issue drafts.
 
 After a failed or cancelled material route, try a different source family.
 Examples: DeepWiki to GitHub source, GitHub search to a local clone, Context7 to
@@ -80,5 +75,5 @@ use `npx skills` for skills.sh commands. Check public listings with
 `skills list --json`; quote premium work with `skills quote` before asking for
 approval.
 
-For any command not verified from a current source, write
+If the tool is ready, say “No installation needed.” If setup is needed and the command lacks a current source, write
 `Install command: not verified`. Never guess.

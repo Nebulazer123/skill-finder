@@ -63,7 +63,19 @@ repository identity, and security. Preserve unresolved conflicts and reduce
 confidence. Do not turn an OpenSSF score, stars, downloads, or a generated
 summary into the deciding signal.
 
+## Interpreting results
+
+Fit describes a candidate. It does not prove that any evidence was checked.
+The scoring helper reports zero confidence if supported weight or source count
+is zero. The evaluation script reads saved observations. An empty denominator
+produces `null`, and invalid counts or non-boolean flags fail validation.
+
 ## Run Bundles
+
+Use `render` with a new or empty output directory. It creates a report and
+empty evidence files from your supplied text. It does not conduct research.
+Use `--no-install-needed` for an existing tool. A populated directory is
+rejected so a rerun cannot erase earlier evidence.
 
 Deep runs write:
 

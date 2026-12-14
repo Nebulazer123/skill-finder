@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -21,37 +21,28 @@ def _jsonl_text(values: list[dict]) -> str:
 @dataclass(frozen=True)
 class RecommendationReport:
     recommendation: str
-    install_command: str = ""
+    install_command: str | None = ""  # None means the tool is already available.
     install_command_verified: bool = False
     confidence_rationale: str = ""
     near_miss: str = ""
     unresolved_lines: tuple[str, ...] = ()
 
     def render(self) -> str:
-        lines = [
-            "# Recommendation",
-            "",
-            self.recommendation,
-            "",
-            "## Setup Readiness",
-            "",
-        ]
-        if self.install_command and self.install_command_verified:
-            lines.extend(["Verified install command:", "", f"`{self.install_command}`"])
-        else:
-            lines.append("Install command: not verified")
+        sections = ["# Recommendation", self.recommendation]
         if self.near_miss:
-            lines.extend(["", "## Counter-Review", "", self.near_miss])
-        lines.extend(["", "## Unresolved Research", ""])
-        if self.unresolved_lines:
-            lines.extend(f"- {item}" for item in self.unresolved_lines)
-        else:
-            lines.append("- None.")
+            sections.extend(["## When to choose the alternative", self.near_miss])
         if self.confidence_rationale:
-            lines.extend(
-                ["", "## Confidence Rationale", "", self.confidence_rationale]
-            )
-        return "\n".join(lines).rstrip() + "\n"
+            sections.extend(["## Why", self.confidence_rationale])
+        if self.unresolved_lines:
+            sections.extend(["## Still unverified", "\n".join(f"- {x}" for x in self.unresolved_lines)])
+        command = (self.install_command or "").strip()
+        if self.install_command is None:
+            sections.append("No installation needed.")
+        elif command and self.install_command_verified:
+            sections.extend(["## Setup", f"`{command}`"])
+        else:
+            sections.append("Install command: not verified")
+        return "\n\n".join(sections).rstrip() + "\n"
 
 
 def write_run_bundle(

@@ -3,17 +3,16 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path
 import shutil
+from datetime import datetime, timezone
+from pathlib import Path
 
 from . import ENGINE_VERSION, SCHEMA_VERSION
 from .models import EvaluationRequest
 from .planner import CapabilitySnapshot, RouteDescriptor, plan_routes
 from .reporting import RecommendationReport, write_run_bundle
-
 
 SKILL_ROOT = Path(__file__).resolve().parents[2]
 ROUTES_PATH = SKILL_ROOT / "config" / "routes.json"
@@ -83,7 +82,7 @@ def run_render(args: argparse.Namespace) -> None:
     now = datetime.now(timezone.utc).replace(microsecond=0)
     report = RecommendationReport(
         recommendation=args.recommendation,
-        install_command=args.install_command,
+        install_command=None if args.no_install_needed else args.install_command,
         install_command_verified=args.install_verified,
         confidence_rationale=args.confidence_rationale,
         near_miss=args.near_miss,

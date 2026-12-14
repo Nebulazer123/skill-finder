@@ -1,5 +1,5 @@
 description: >
-  Find, verify, and set up the right skill, MCP server, connector, package, or capability stack for a task.
+  Skill Finder helps Codex and Claude Code find the right skill, plugin, or tool for a task. It checks your installed tools and project files first, then searches GitHub, the web, and skill and package registries as needed.
 topics:
   - ai
   - llm

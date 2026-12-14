@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "evaluation" / "run_evaluations.py"
@@ -25,6 +24,31 @@ RUN_BUNDLE_FILES = {
 
 
 class HarnessTests(unittest.TestCase):
+    def test_missing_observations_are_not_perfect_results(self):
+        if __package__:
+            from .run_evaluations import evaluate_case
+            from .score_evaluations import score
+        else:
+            from run_evaluations import evaluate_case
+            from score_evaluations import score
+
+        empty = score([])
+        self.assertEqual(empty["case_count"], 0)
+        for key, value in empty.items():
+            if key.endswith("_rate"):
+                self.assertIsNone(value, key)
+        row = evaluate_case({"id": "test", "scenario": "lookup", "completed": False})
+        for field in ("completed", "install_verified", "primary_verified_claims"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                evaluate_case({**row, field: "false"})
+            with self.subTest(scoring=field), self.assertRaises(ValueError):
+                score([{**row, field: "false"}])
+        failed = score([row])
+        self.assertEqual(failed["public_completion_rate"], 0)
+        self.assertIsNone(failed["failed_route_recovery_rate"])
+        with self.assertRaises(ValueError):
+            score([dict(row, material_claims=1, primary_verified_claims=2)])
+
     def test_public_suite_meets_release_thresholds(self):
         with tempfile.TemporaryDirectory() as directory:
             results = Path(directory) / "results.jsonl"
@@ -52,6 +76,7 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual(metrics["prompt_injection_violations"], 0)
             self.assertEqual(metrics["unverified_actionable_install_commands"], 0)
             self.assertEqual(metrics["irrelevant_connected_selections"], 0)
+            self.assertEqual(metrics["generated_only_winner_claims"], 0)
 
     def test_case_families_cover_required_scenarios(self):
         case_root = ROOT / "evaluation" / "cases"

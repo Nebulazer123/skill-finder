@@ -2,25 +2,23 @@
 
 Use the active user/session/project install policy; do not assume a private global AGENTS file exists. Free account or OAuth requirements should not block recommendation or source download/install by themselves. Record global AGENTS changes, risky scripts, linked-account sessions, MCP/tool integrations, candidate package-manager activity, publishing, destructive actions, paid services, hosted compute/training/jobs, gated-model terms, or non-temporary deletion as separate next steps. Verify only the helpers selected by the task-specific route plan. Missing optional routes do not block a run; offer setup when a missing route would materially improve coverage. Stop for setup only when no available route portfolio can meet the evidence floor.
 
-Self-repair and maintainer reporting: if a selected Skill Finder route is stale
-or errors, repair or update that route first when active policy allows safe
-helper setup, then rerun the harmless verification. If the issue reveals a Skill
-Finder docs, package, setup, engine, or plugin mismatch, create a maintainer issue
-with `gh issue create --repo Nebulazer123/skill-finder` after the local repair.
-Include the failing route, observed version or error, repair action, verification
-result, and the public files that may need an update. If issue creation is
-unavailable, write an issue draft instead. If the failure is unrelated to Skill
-Finder, fix the local task and do not create a Skill Finder issue. Never include
-secrets, tokens, private repo details, private user paths, or account-specific
-data in the issue.
+If an authorized local repair is part of the task, verify it with a harmless check.
+For a Skill Finder defect, prepare a private issue draft with the version, public
+reproduction steps and verification result. Omit private paths, data and credentials.
+Posting to `Nebulazer123/skill-finder` requires explicit authorization to publish.
+Leave unrelated failures out of the issue.
 
 Blast-radius notes: hosted/private-code indexing/local-first; global MCP config; telemetry disabled; one-line curl installer inspected; OpenAPI spec and generated-client command; existing Nx affected, Turborepo filters, workspaces, CI selection; index location; Stripe/permissions/webhooks/Prisma/production-data.
 
-Quote source commands; if missing: `Install command: not verified`. Patterns: `$skill-installer`, `$skill-installer install <github-tree-url>`, `gh skill install`, `npx skills add`, official `hf` CLI commands, `brew install`, `npm install`, `pipx install`, `uv tool install`, `cargo install`, `go install`.
+If already available, say “No installation needed.” For new installs, quote the verified command or write `Install command: not verified`. Patterns: `$skill-installer`, `$skill-installer install <github-tree-url>`, `gh skill install`, `npx skills add`, official `hf` CLI commands, `brew install`, `npm install`, `pipx install`, `uv tool install`, `cargo install`, `go install`.
 
 Use `skill-installer` for compatible Codex skills, `openai/skills` paths, GitHub skill URLs when installing one selected source. Bundle format: one composed skill, not many sibling installs. For two or more useful sources, inspect or stage them in a temporary/sandbox location, create one target skill folder/name, merge the best instructions/assets/references with license/source notes, validate the single skill, and remove staged/source folders. Use multiple `--path` installs only when the user explicitly asks for separate skills. If source only documents `npx skills add`, inspect it as evidence before adapting. After install/removal, tell user to restart Codex.
 
-Temporary source staging: safe downloads, source archives, shallow clones, read-only marketplace fetches, and Hub/API metadata/file reads are normal evidence gathering when they are clearly relevant and allowed by the active policy. Prefer staging over guessing from snippets for top contenders. Keep staged artifacts in temp/sandbox paths, avoid private/user data, record the path and cleanup status, and clean them up after the run unless the evidence packet needs preservation. Staging is not permission to run setup scripts, execute candidate code, run package scripts, accept terms, spend compute, grant scopes, or change persistent project/global state.
+## Temporary source staging
+
+Keep candidate files in temp/sandbox paths. Record the staging path and
+cleanup status. Staging is not permission to run setup scripts. Check the
+scope and effects of candidate setup scripts before any authorized test.
 
 Marketplace discovery: Agent Skills CLI, skills.sh, and web catalogs are
 interchangeable discovery routes. If the Skills CLI is installed, `skills find`

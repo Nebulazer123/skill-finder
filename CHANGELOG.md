@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 - 2026-12-13
+
+- Simplified the search workflow and added a real README tool comparison.
+- Added `--no-install-needed` for existing tools. Report generation now preserves populated output directories.
+- Fixed confidence scores with no supporting evidence and rejected malformed evaluation data. Empty rates now report `null`.
+- Corrected the Binaryen source links and made package checks work in extracted ZIPs.
+
 ## 1.3.0 - 2026-07-28
 
 - Replaced the universal all-tools setup gate with a task-specific evidence floor.

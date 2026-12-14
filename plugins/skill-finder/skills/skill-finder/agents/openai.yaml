@@ -1,7 +1,7 @@
 interface:
   display_name: "Skill Finder"
-  short_description: "Find, vet, and prepare skills or task capabilities"
-  default_prompt: "Use $skill-finder to find, compare, vet, or improve the best installable skill or capability for my current problem, including dependency readiness."
+  short_description: "Choose the right tool for a task"
+  default_prompt: "Use $skill-finder to check what I already have, recommend one tool, and show when the alternative would win."
 
 dependencies:
   tools:

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_ROOT = ROOT / "skills" / "skill-finder"
@@ -69,6 +68,29 @@ class CliTests(unittest.TestCase):
         payload = json.loads(result.stdout)
         self.assertTrue(payload["meets_route_floor"])
         self.assertNotIn("sourcegraph", payload["selected_route_ids"])
+
+    def test_existing_tool_needs_no_install_and_never_exposes_an_install_command(self):
+        with tempfile.TemporaryDirectory() as directory:
+            args = ("render", "--output", directory, "--recommendation", "Use Python csv.",
+                    "--no-install-needed")
+            result = self.run_cli(*args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = (Path(directory) / "report.md").read_text()
+            self.assertIn("No installation needed", report)
+            self.assertNotIn("not verified", report)
+            conflict = self.run_cli(*args, "--install-command", "npm install x", "--install-verified")
+            self.assertNotEqual(conflict.returncode, 0)
+            self.assertEqual((Path(directory) / "report.md").read_text(), report)
+
+    def test_render_refuses_to_replace_existing_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = Path(directory) / "evidence.jsonl"
+            evidence.write_text('{"source": "retain"}\n')
+            result = self.run_cli("render", "--output", directory,
+                                  "--recommendation", "Try this")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(evidence.read_text(), '{"source": "retain"}\n')
+            self.assertEqual(list(Path(directory).iterdir()), [evidence])
 
     def test_render_writes_the_six_file_bundle(self):
         with tempfile.TemporaryDirectory() as directory:

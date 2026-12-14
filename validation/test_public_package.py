@@ -1,11 +1,11 @@
 import json
-from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from helpers import read_package_version
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,7 +46,13 @@ def _read_reference_files(*paths: Path) -> str:
 
 
 def _public_package_paths() -> list[Path]:
-    """Return tracked and non-ignored files that Git could publish."""
+    """Scan publishable files in a checkout, or the actual files in an archive."""
+    if not (ROOT / ".git").exists():
+        return [
+            path for path in ROOT.rglob("*")
+            if not EXCLUDED_SCAN_PARTS.intersection(path.relative_to(ROOT).parts)
+            and path.is_file() and not path.is_symlink()
+        ]
     result = subprocess.run(
         [
             "git",
@@ -164,14 +170,10 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(manifest["interface"]["displayName"], "Skill Finder")
         self.assertEqual(manifest["interface"]["category"], "Productivity")
         self.assertEqual(manifest["interface"]["logo"], "./assets/skill-finder-logo-512.png")
-        self.assertEqual(
-            manifest["interface"]["defaultPrompt"],
-            [
-                "Find the best skill for this task.",
-                "Compare these connectors/skills for my agent.",
-                "No good skill exists; find the best stack.",
-            ],
-        )
+        prompts = manifest["interface"]["defaultPrompt"]
+        self.assertTrue(prompts)
+        self.assertEqual(len(prompts), len(set(prompts)))
+        self.assertFalse(any(p.startswith("No good skill exists") for p in prompts))
         self.assertIn("capability", manifest["keywords"])
         self.assertLessEqual(len(manifest["interface"]["defaultPrompt"]), 3)
         for prompt in manifest["interface"]["defaultPrompt"]:
@@ -333,11 +335,9 @@ class PublicPackageTests(unittest.TestCase):
         )
 
         for phrase in (
-            "repair or update that route first",
-            "Nebulazer123/skill-finder",
-            "gh issue create",
             "issue draft",
-            "If the failure is unrelated to Skill Finder",
+            "Nebulazer123/skill-finder",
+            "explicit authorization to publish",
         ):
             self.assertIn(phrase, scanned)
 
@@ -395,209 +395,40 @@ class PublicPackageTests(unittest.TestCase):
         self.assertIn("do not confuse", scanned)
         self.assertNotIn("skills mcp connect", scanned)
 
-    def test_readme_has_public_front_door_sections(self):
-        readme = _read_text_strict(ROOT / "README.md")
+    def test_readme_leads_with_install_and_ends_with_a_real_choice(self):
+        text = _read_text_strict(ROOT / "README.md")
+        intro, body = text.split("## Install", 1)
+        self.assertNotIn("## ", intro)
+        self.assertNotIn("readme-craft", intro)
+        self.assertNotIn("request above", body)
+        example = body.rsplit("\n## ", 1)[-1]
+        self.assertIn("quality-checklist.md", example)
+        self.assertIn("https://github.com/motiful/readme-craft", example)
+        self.assertIn("https://github.com/eli64s/readme-ai", example)
+        self.assertIn("installed", example.lower())
+        self.assertIn("draft", example.lower())
+        self.assertIn("npm test", text)
+        self.assertIn("npm run check:plugin-package", text)
+        self.assertIn("skills/skill-finder/SKILL.md", text)
+        self.assertNotIn("npm install -g", text)
 
-        for phrase in (
-            "assets/skill-finder-logo-512.png",
-            "assets/logos/claude-code-color.svg",
-            "assets/logos/agent-skills.svg",
-            "assets/logos/huggingface-color.svg",
-            "assets/logos/codex-cloud-color.png",
-            "assets/logos/install-codex-cloud.svg",
-            "assets/logos/install-claude-code-button.svg",
-            "assets/logos/github-invertocat-white.svg",
-            "assets/logos/deepwiki.png",
-            "assets/logos/context7.png",
-            "assets/logos/browserbase.svg",
-            "assets/logos/devin-color.svg",
-            "assets/logos/codebase-memory.png",
-            "assets/logos/composio-symbol.svg",
-            "assets/logos/plugin-eval.svg",
-            "assets/logos/mcp-registry.svg",
-            "assets/logos/deps-dev.svg",
-            "assets/logos/osv.png",
-            "assets/logos/ecosystems.ico",
-            "## The Problem",
-            "## What It Does",
-            "## Quick Start",
-            "## Install",
-            "## Setup Requirements",
-            "## Recommended When Useful",
-            "## How It Works",
-            "## Safety Model",
-            "## Validation",
-            "## Files To Read",
-            "## Contributing",
-            "## License",
+    def test_install_buttons_and_commands_point_at_packaged_plugins(self):
+        text = _read_text_strict(ROOT / "README.md")
+        for host, path, install in (
+            ("codex", ".agents/plugins/marketplace.json", "add"),
+            ("claude", ".claude-plugin/marketplace.json", "install"),
         ):
-            self.assertIn(phrase, readme, f"README.md missing section: {phrase}")
-
-        self.assertIn(
-            "Find, verify, and set up the right skill, MCP server, connector, package, or capability stack",
-            readme,
-        )
-        self.assertIn('"Find the best skill for this task: ..."', readme)
-        self.assertIn('"Compare these connectors/skills for my agent: ..."', readme)
-        self.assertIn('"No good skill exists; find the best stack."', readme)
-        self.assertIn("## Research-Quality Evaluation", readme)
-        self.assertIn("Evidence Ledger", readme)
-        self.assertIn("Counter-Review", readme)
-        self.assertIn("[skills/skill-finder/SKILL.md]", readme)
-        self.assertIn("Missing optional routes do not block a run", readme)
-        self.assertIn("Use `@skill-finder` in Codex", readme)
-        self.assertNotIn("### Install As A Local Skill", readme)
-        self.assertNotIn("Manual Codex-style install", readme)
-        self.assertNotIn("npx skills add Nebulazer123/skill-finder --skill skill-finder", readme)
-        self.assertNotIn("skills use Nebulazer123/skill-finder@skill-finder", readme)
-        self.assertNotIn("coding assistant improvises", readme)
-        self.assertIn("Agent Skills CLI / skills.sh", readme)
-        self.assertIn("GitHub MCP", readme)
-        self.assertIn("## Setup Requirements", readme)
-        self.assertIn("### Built-In Public Evidence Sources", readme)
-        self.assertIn("[MCP Registry](https://registry.modelcontextprotocol.io/docs)", readme)
-        self.assertIn("[deps.dev](https://docs.deps.dev/api/v3/)", readme)
-        self.assertIn("[OSV](https://google.github.io/osv.dev/api/)", readme)
-        self.assertIn("[ecosyste.ms](https://ecosyste.ms/api)", readme)
-        self.assertIn("They add public research coverage without another install", readme)
-        self.assertIn("DeepWiki MCP", readme)
-        self.assertIn("Devin MCP", readme)
-        self.assertIn("Context7", readme)
-        self.assertIn("current API", readme)
-        self.assertIn("Hugging Face Hub", readme)
-        self.assertIn("Browserbase Browse CLI", readme)
-        self.assertIn("[codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp)", readme)
-        self.assertIn("npm install -g codebase-memory-mcp", readme)
-        self.assertIn("codebase-memory-mcp install", readme)
-        self.assertIn("Composio CLI / MCP", readme)
-        self.assertIn("Codex Plugin Eval", readme)
-        self.assertIn("Install In Codex", readme)
-        self.assertIn("Install In Claude Code", readme)
-        self.assertIn("codex plugin marketplace add Nebulazer123/skill-finder", readme)
-        self.assertIn("codex plugin add skill-finder@skill-finder", readme)
-        self.assertIn("codex plugin list | grep skill-finder", readme)
-        self.assertIn("claude plugin marketplace add Nebulazer123/skill-finder", readme)
-        self.assertIn("claude plugin install skill-finder@skill-finder", readme)
-        self.assertIn("claude plugin list | grep skill-finder", readme)
-        self.assertIn("/skill-finder", readme)
-        self.assertIn("Use `/skill-finder` in Claude Code", readme)
-        self.assertNotIn("/skill-finder:skill-finder", readme)
-        self.assertNotIn("/plugin marketplace add", readme)
-        self.assertNotIn("/plugin install", readme)
-        self.assertNotIn("/reload-plugins", readme)
-        self.assertNotIn("### Pin A Release", readme)
-        self.assertNotIn("If you need a reproducible older release", readme)
-        self.assertNotIn("marketplace plugin skills are namespaced", readme)
-        self.assertIn("codex mcp add github --url https://api.githubcopilot.com/mcp/", readme)
-        self.assertIn("codex mcp add deepwiki --url https://mcp.deepwiki.com/mcp", readme)
-        self.assertIn("codex mcp add context7", readme)
-        self.assertIn("claude mcp add --transport http github https://api.githubcopilot.com/mcp/", readme)
-        self.assertIn("claude mcp add --transport http deepwiki https://mcp.deepwiki.com/mcp", readme)
-        self.assertIn("claude mcp add context7", readme)
-        self.assertIn("browse skills install", readme)
-        self.assertIn("Composio docs", readme)
-        self.assertIn("package.json", readme)
-        self.assertIn("npm setup metadata", readme)
-        self.assertIn("@upstash/context7-mcp", readme)
-        self.assertIn("Start here", readme)
-        self.assertIn('<img src="assets/logos/codex-cloud-color.png"', readme)
-        self.assertIn('<img src="assets/logos/claude-code-color.svg"', readme)
-        self.assertIn('align="absmiddle"> Install In Codex', readme)
-        self.assertIn('align="absmiddle"> Install In Claude Code', readme)
-        self.assertIn('<img src="assets/logos/agent-skills.svg"', readme)
-        self.assertIn('<img src="assets/logos/huggingface-color.svg"', readme)
-        self.assertIn('<img src="assets/logos/install-codex-cloud.svg"', readme)
-        self.assertIn('<img src="assets/logos/install-claude-code-button.svg"', readme)
-        self.assertIn('<img src="assets/logos/github-invertocat-white.svg"', readme)
-        self.assertIn('<img src="assets/logos/deepwiki.png"', readme)
-        self.assertIn('<img src="assets/logos/context7.png"', readme)
-        self.assertIn('<img src="assets/logos/browserbase.svg"', readme)
-        self.assertIn('<img src="assets/logos/devin-color.svg"', readme)
-        self.assertIn('<img src="assets/logos/codebase-memory.png"', readme)
-        self.assertIn('<img src="assets/logos/composio-symbol.svg"', readme)
-        self.assertIn('<img src="assets/logos/plugin-eval.svg"', readme)
-        for logo in (
-            "agent-skills.svg",
-            "github-invertocat-white.svg",
-            "deepwiki.png",
-            "context7.png",
-            "browserbase.svg",
-            "codebase-memory.png",
-            "devin-color.svg",
-            "huggingface-color.svg",
-            "composio-symbol.svg",
-            "plugin-eval.svg",
-            "mcp-registry.svg",
-            "deps-dev.svg",
-            "osv.png",
-            "ecosystems.ico",
-        ):
-            self.assertIn(
-                f'assets/logos/{logo}" alt="" width="22" height="22"',
-                readme,
-            )
-        self.assertLess(
-            readme.index("assets/logos/install-codex-cloud.svg"),
-            readme.index("## The Problem"),
-        )
-        self.assertLess(
-            readme.index("assets/logos/install-claude-code-button.svg"),
-            readme.index("## The Problem"),
-        )
-        self.assertGreater(
-            readme.index("assets/logos/agent-skills.svg"),
-            readme.index("## Setup Requirements"),
-        )
-        for logo in (
-            "assets/logos/github-invertocat-white.svg",
-            "assets/logos/deepwiki.png",
-            "assets/logos/context7.png",
-            "assets/logos/browserbase.svg",
-            "assets/logos/codebase-memory.png",
-            "assets/logos/mcp-registry.svg",
-            "assets/logos/deps-dev.svg",
-            "assets/logos/osv.png",
-            "assets/logos/ecosystems.ico",
-        ):
-            self.assertGreater(readme.index(logo), readme.index("## Setup Requirements"))
-            self.assertLess(readme.index(logo), readme.index("## Recommended When Useful"))
-        self.assertGreater(
-            readme.index("assets/logos/huggingface-color.svg"),
-            readme.index("## Recommended When Useful"),
-        )
-        for logo in (
-            "assets/logos/devin-color.svg",
-            "assets/logos/composio-symbol.svg",
-            "assets/logos/plugin-eval.svg",
-        ):
-            self.assertGreater(readme.index(logo), readme.index("## Recommended When Useful"))
-        install_codex = _read_text_strict(
-            ROOT / "assets" / "logos" / "install-codex-cloud.svg"
-        )
-        install_claude = _read_text_strict(
-            ROOT / "assets" / "logos" / "install-claude-code-button.svg"
-        )
-        self.assertIn('fill="#fff"', install_codex)
-        self.assertIn('fill="#fff"', install_claude)
-        self.assertIn('fill="#635BFF"', install_codex)
-        self.assertIn('fill="#DA7857"', install_claude)
-        self.assertIn('width="260" height="44" viewBox="0 0 260 44"', install_codex)
-        self.assertIn('width="260" height="44" viewBox="0 0 260 44"', install_claude)
-        self.assertIn('transform="translate(66 13) scale(.75)"', install_codex)
-        self.assertIn('transform="translate(98 10) scale(1.05)"', install_codex)
-        self.assertIn("M79.915 14.964", install_codex)
-        self.assertNotIn("<text", install_codex)
-        self.assertIn('transform="translate(86 10)"', install_claude)
-        self.assertIn('transform="translate(120 10)"', install_claude)
-        self.assertIn("Source review does not authorize", readme)
-        self.assertIn("explicit approval", readme.lower())
-        self.assertIn("temporary workspace", readme.lower())
-        self.assertNotIn("## Dependency Graph", readme)
-        self.assertNotIn("## Proof Points", readme)
-        self.assertNotIn("Check graphable setup dependencies", readme)
-        self.assertNotIn("hf auth login", readme)
-        self.assertNotIn("Community plugin note", readme)
-        self.assertNotIn("Skill Finder should search", readme)
+            market = json.loads(_read_text_strict(ROOT / path))
+            plugin = market["plugins"][0]["name"]
+            target = f"{plugin}@{market['name']}"
+            self.assertIn(f"{host} plugin marketplace add Nebulazer123/skill-finder", text)
+            self.assertIn(f"{host} plugin {install} {target}", text)
+            self.assertIn(f"{host} plugin list", text)
+            anchor = "install-in-" + ("claude-code" if host == "claude" else host)
+            self.assertIn(f'href="#{anchor}"', text)
+            self.assertIn(f'<a id="{anchor}"></a>', text)
+        for src in re.findall(r'<img [^>]*src="([^"]+)"', text):
+            self.assertTrue((ROOT / src).is_file(), src)
 
     def test_hugging_face_route_is_documented(self):
         readme = _read_text_strict(ROOT / "README.md")
@@ -722,15 +553,10 @@ class PublicPackageTests(unittest.TestCase):
             )
 
     def test_metadata_description_matches_readme_value_proposition(self):
-        description = (
-            "Find, verify, and set up the right skill, MCP server, connector, "
-            "package, or capability stack for a task."
-        )
         meta = _read_text_strict(ROOT / ".github" / "repo-meta.yml")
-        readme = _read_text_strict(ROOT / "README.md")
-
-        self.assertIn(description, meta)
-        self.assertIn(description, readme)
+        description = meta.split("description: >", 1)[1].split("topics:", 1)[0].strip()
+        self.assertTrue(description)
+        self.assertIn(description, _read_text_strict(ROOT / "README.md"))
 
     def test_public_docs_do_not_include_private_workspace_paths(self):
         scanned_parts = []

@@ -9,7 +9,6 @@ import shutil
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_NAME = "skill-finder"
 REPOSITORY_URL = "https://github.com/Nebulazer123/skill-finder"
@@ -41,13 +40,13 @@ def read_package_version() -> str:
 VERSION = read_package_version()
 
 
+DESCRIPTION = "Find a tool for your task, check the evidence, and see when to choose the alternative."
+
+
 CODEX_PLUGIN_MANIFEST = {
     "name": PLUGIN_NAME,
     "version": VERSION,
-    "description": (
-        "Find, compare, vet, and prepare agent-usable skills, tools, MCP servers, "
-        "workflows, packages, documentation sources, and capability stacks."
-    ),
+    "description": DESCRIPTION,
     "author": {
         "name": "Nebulazer123",
         "url": "https://github.com/Nebulazer123",
@@ -67,20 +66,16 @@ CODEX_PLUGIN_MANIFEST = {
     "skills": "./skills/",
     "interface": {
         "displayName": "Skill Finder",
-        "shortDescription": "Find and vet agent capabilities",
-        "longDescription": (
-            "Skill Finder helps an agent search broadly, inspect source evidence, "
-            "rank candidates, and recommend the strongest installable capability "
-            "for a real task."
-        ),
+        "shortDescription": "Choose the right tool for a task",
+        "longDescription": DESCRIPTION,
         "developerName": "Nebulazer123",
         "category": "Productivity",
         "capabilities": ["Research", "Developer Tools"],
         "websiteURL": REPOSITORY_URL,
         "defaultPrompt": [
-            "Find the best skill for this task.",
-            "Compare these connectors/skills for my agent.",
-            "No good skill exists; find the best stack.",
+            "Find a skill to review an existing README. Show why it beats the closest alternative.",
+            "Compare two tools for tracing a function through a private repository. Keep the code local.",
+            "Check whether my installed tools can do this before recommending a new one.",
         ],
         "brandColor": "#DA7857",
         "logo": "./assets/skill-finder-logo-512.png",
@@ -91,10 +86,7 @@ CLAUDE_PLUGIN_MANIFEST = {
     "name": PLUGIN_NAME,
     "displayName": "Skill Finder",
     "version": VERSION,
-    "description": (
-        "Find, compare, vet, and prepare agent-usable skills, tools, MCP servers, "
-        "workflows, packages, documentation sources, and capability stacks."
-    ),
+    "description": DESCRIPTION,
     "author": {
         "name": "Nebulazer123",
         "url": "https://github.com/Nebulazer123",

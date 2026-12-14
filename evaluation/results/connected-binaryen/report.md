@@ -1,25 +1,39 @@
 # Connected Clean-Room Evaluation: Binaryen
 
-## Recommendation
+## Where does `wasm-opt` write the optimized file?
 
-Use connected browser research to locate likely implementation anchors, then
-verify the route in a commit-pinned source checkout. Browserbase improved initial
-discovery but did not replace source evidence.
-
-The verified transformation path is:
-
-`wasm-opt` option parsing -> `OptimizationOptions::runPasses` ->
-`PassRunner::add` -> `PassRunner::run` -> module/function pass execution ->
-validation -> `ModuleWriter` -> binary serialization.
+[Line 504 of `wasm-opt.cpp`][write] sends the transformed module to the writer.
+For binary output, [the writer serializes the module and saves the buffer][binary].
 
 ## Evidence
 
-| Claim | Role | Source |
-| --- | --- | --- |
-| Hosted search identified likely files | Lead only | Browserbase Cloud Search |
-| Options build and flush the pass pipeline | Primary verification | `src/tools/optimization-options.h` at commit `55dff6b` |
-| Pass registry creates and runs requested passes | Primary verification | `src/passes/pass.cpp` |
-| The transformed module is emitted | Primary verification | `src/tools/wasm-opt.cpp` and `src/wasm/wasm-binary.cpp` |
+Browserbase suggested where to look. These links show the code at Binaryen
+revision `55dff6b` for a run with optimization passes and an output file.
+
+| Step | Source |
+| --- | --- |
+| Read the input | `wasm-opt` [parses the arguments][parse] and [reads the file][read]. |
+| Select passes | [`runPasses`][start] calls [the pass builder][build], which queues named passes and expands optimization levels. |
+| Run them | The runner [looks up each named pass][lookup], then [groups function passes and runs module passes separately][normal]. |
+| Check the result | [`wasm-opt` validates the module when enabled][start]. [Debug mode][debug] can also validate each pass. |
+| Write the file | [The output call][write] [forwards the filename][forward] to [`ModuleWriter`][select]. For binary output it [calls the serializer][binary], which [writes the header and sections][sections]. |
+
+[parse]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/wasm-opt.cpp#L293
+[read]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/wasm-opt.cpp#L318-L328
+[start]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/wasm-opt.cpp#L424-L433
+[build]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/optimization-options.h#L399-L448
+[lookup]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/passes/pass.cpp#L806-L813
+[normal]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/passes/pass.cpp#L944-L990
+[debug]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/passes/pass.cpp#L914-L930
+[write]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/wasm-opt.cpp#L494-L505
+[forward]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/tools/tool-options.h#L270-L274
+[select]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/wasm/wasm-io.cpp#L182-L188
+[binary]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/wasm/wasm-io.cpp#L140-L166
+[sections]: https://github.com/WebAssembly/binaryen/blob/55dff6b2430aee4fee7e5cf748af07222b079742/src/wasm/wasm-binary.cpp#L53-L78
+
+**Citation correction, December 11, 2026.** The original links showed help
+text, the debug branch and writer setup. The links above now include the
+calls they describe. The July 28 run and its recorded score are unchanged.
 
 ## Recovery Log
 
@@ -48,10 +62,8 @@ technical confidence still comes from source.
 
 ## Confidence
 
-**92/100.** Connected discovery and immutable source verification agreed, the
-oversized result recovered through another family, and all material claims have
-primary evidence. Confidence is below maximum because runtime execution was not
-part of this source-level test.
+The original reviewer assigned **92/100** for confidence in this source
+trace. The score is a judgment. This run measured no success rate.
 
 ## Setup Readiness
 
