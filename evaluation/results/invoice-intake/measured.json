@@ -1,0 +1,28 @@
+{
+  "routed": {
+    "correct_ready": 4,
+    "erroneous_ready": [],
+    "expected_holds_with_correct_reason": 4,
+    "held": 4,
+    "ready_total_cents": 454626,
+    "ocr_pages": 5
+  },
+  "native-only": {
+    "correct_ready": 2,
+    "erroneous_ready": [
+      "05-duplicate-digital.pdf"
+    ],
+    "expected_holds_with_correct_reason": 2,
+    "held": 5,
+    "ready_total_cents": 183033,
+    "ocr_pages": 0
+  },
+  "ocr-all": {
+    "correct_ready": 4,
+    "erroneous_ready": [],
+    "expected_holds_with_correct_reason": 4,
+    "held": 4,
+    "ready_total_cents": 454626,
+    "ocr_pages": 9
+  }
+}

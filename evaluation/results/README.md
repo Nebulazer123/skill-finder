@@ -9,3 +9,9 @@ They are checked-in release evidence, not reusable facts about the repositories.
 
 Every bundle contains the six files emitted by a Deep Evaluation. Source claims
 are pinned to the commit inspected on the date recorded in `run.json`.
+
+## End-to-end workflow
+
+[Invoice intake](invoice-intake/report.md) uses the public 1.4.0 package to select
+a local PDF and OCR workflow, then checks the finished prototype against a
+predefined batch and two extraction alternatives.

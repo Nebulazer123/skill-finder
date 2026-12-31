@@ -1,0 +1,15 @@
+{
+  "ready": [
+    {"file":"01-digital.pdf","page":1,"route":"native","vendor":"Alder Supply","invoice_id":"AL-1042","subtotal_cents":120000,"tax_cents":9600,"total_cents":129600},
+    {"file":"02-scan.pdf","page":1,"route":"ocr","vendor":"Harbor Print","invoice_id":"HP-2047","subtotal_cents":8750,"tax_cents":700,"total_cents":9450},
+    {"file":"03-hybrid.pdf","page":1,"route":"ocr","vendor":"Cedar Office","invoice_id":"CO-3071","subtotal_cents":250000,"tax_cents":20000,"total_cents":270000},
+    {"file":"07-cover-and-invoice.pdf","page":2,"route":"native","vendor":"North Lamp","invoice_id":"AL-1042","subtotal_cents":42200,"tax_cents":3376,"total_cents":45576}
+  ],
+  "held": [
+    {"file":"04-mismatch.pdf","reason":"amount_mismatch"},
+    {"file":"05-duplicate-digital.pdf","reason":"duplicate"},
+    {"file":"06-duplicate-scan.pdf","reason":"duplicate"},
+    {"file":"08-incomplete-scan.pdf","reason":"incomplete_fields"}
+  ],
+  "ready_total_cents":454626
+}

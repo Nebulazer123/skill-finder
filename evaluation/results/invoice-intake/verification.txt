@@ -1,0 +1,17 @@
+Verification inputs: supplied PDFs and local-probes.txt. Expected values manually converted from raw local extractions.
+>>> ./intake.py fixtures --mode routed > observed/routed.json
+    JSON valid; 4 ready, 4 held, 5 OCR pages; reasons {'amount_mismatch': 1, 'duplicate': 2, 'incomplete_fields': 1}
+>>> ./intake.py fixtures --mode native-only > observed/native-only.json
+    JSON valid; 3 ready, 5 held, 0 OCR pages; reasons {'amount_mismatch': 1, 'incomplete_fields': 4}
+>>> ./intake.py fixtures --mode ocr-all > observed/ocr-all.json
+    JSON valid; 4 ready, 4 held, 9 OCR pages; reasons {'amount_mismatch': 1, 'duplicate': 2, 'incomplete_fields': 1}
+PASS exact cents, cover provenance, hybrid routes, paired duplicate holds, and distinct vendors sharing AL-1042
+>>> PATH=<local recording wrapper>:$PATH ./intake.py fixtures --mode routed
+    Actual pdftoppm calls (page, basename): ['1 02-scan.pdf', '1 03-hybrid.pdf', '1 06-duplicate-scan.pdf', '1 07-cover-and-invoice.pdf', '1 08-incomplete-scan.pdf']
+PASS traced page selection and repeatable routed JSON
+>>> ./intake.py <temporary batch containing malformed PDF, symlink and two valid copies> --mode routed
+    Held: [('00-malformed.pdf', 'unreadable_pdf'), ('01-link.pdf', 'unsupported_input')]; ready: [('02 invoice.PDF', 1), ('03-covered.pdf', 2)]
+PASS three matching identities held, including a mismatched and an incomplete document
+PASS fail-closed behavior for conflicting routes and multiple invoice pages
+PASS amount parser exactness, invalid amount rejection and repeated field handling
+PASS Python compile check

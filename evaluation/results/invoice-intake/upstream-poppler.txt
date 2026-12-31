@@ -1,0 +1,111 @@
+>>> tar -tf public-source/poppler-26.12.0.tar.xz | rg source, license, manifest and test paths
+poppler-26.12.0/CMakeLists.txt
+poppler-26.12.0/COPYING
+poppler-26.12.0/COPYING3
+poppler-26.12.0/cmake/modules/COPYING-CMAKE-SCRIPTS
+poppler-26.12.0/cpp/CMakeLists.txt
+poppler-26.12.0/cpp/tests/CMakeLists.txt
+poppler-26.12.0/glib/CMakeLists.txt
+poppler-26.12.0/glib/demo/CMakeLists.txt
+poppler-26.12.0/glib/reference/CMakeLists.txt
+poppler-26.12.0/glib/tests/CMakeLists.txt
+poppler-26.12.0/qt5/CMakeLists.txt
+poppler-26.12.0/qt5/demos/CMakeLists.txt
+poppler-26.12.0/qt5/src/CMakeLists.txt
+poppler-26.12.0/qt5/tests/CMakeLists.txt
+poppler-26.12.0/qt6/CMakeLists.txt
+poppler-26.12.0/qt6/demos/CMakeLists.txt
+poppler-26.12.0/qt6/src/CMakeLists.txt
+poppler-26.12.0/qt6/tests/CMakeLists.txt
+poppler-26.12.0/test/CMakeLists.txt
+poppler-26.12.0/test/cairo-thread-test.cc
+poppler-26.12.0/test/gtk-test.cc
+poppler-26.12.0/test/image-embedding.cc
+poppler-26.12.0/test/pdf-fullrewrite.cc
+poppler-26.12.0/test/pdf-inspector.cc
+poppler-26.12.0/test/pdf-inspector.ui
+poppler-26.12.0/test/pdf-operators.h
+poppler-26.12.0/test/pdf-signing-nss.cc
+poppler-26.12.0/test/pdf-validate-signature.cc
+poppler-26.12.0/test/perf-test.cc
+poppler-26.12.0/test/pkgconfig_test/CMakeLists.txt
+poppler-26.12.0/test/pkgconfig_test/poppler_qt5_test/CMakeLists.txt
+poppler-26.12.0/test/pkgconfig_test/poppler_qt6_test/CMakeLists.txt
+poppler-26.12.0/utils/CMakeLists.txt
+poppler-26.12.0/utils/pdfinfo.cc
+poppler-26.12.0/utils/pdftocairo.cc
+poppler-26.12.0/utils/pdftoppm.cc
+poppler-26.12.0/utils/pdftotext.cc
+poppler-26.12.0/utils/po/CMakeLists.txt
+poppler-26.12.0/utils/po/ca/CMakeLists.txt
+>>> tar -xOf public-source/poppler-26.12.0.tar.xz poppler-26.12.0/utils/pdftoppm.cc | rg stdout, failure and raster output
+221:    return (angle == 90) || (angle == 270);
+242:            return false;
+252:                return false;
+257:                return false;
+265:                return false;
+273:                return false;
+277:            return false;
+280:    return true;
+283:static auto annotDisplayDecideCbk = [](Annot * /*annot*/, void * /*user_data*/) { return !hideAnnotations; };
+285:static void savePageSlice(PDFDoc *doc, SplashOutputDev *splashOut, int pg, int x, int y, int w, int h, double pg_w, double pg_h, char *ppmFile)
+326:        _setmode(fileno(stdout), O_BINARY);
+330:            bitmap->writeImgFile(splashFormatPng, stdout, x_resolution, y_resolution, &params);
+332:            bitmap->writeImgFile(splashFormatJpeg, stdout, x_resolution, y_resolution, &params);
+334:            bitmap->writeImgFile(splashFormatTiff, stdout, x_resolution, y_resolution, &params);
+336:            bitmap->writePNMFile(stdout);
+394:        savePageSlice(pageJob.doc, splashOut, pageJob.pg, param_x, param_y, param_w, param_h, pageJob.pg_w, pageJob.pg_h, pageJob.ppmFile);
+441:            return 0;
+443:        return kOtherError;
+447:        return kOtherError;
+512:        return 1;
+527:        return kOtherError;
+535:        return kOtherError;
+560:            return kOtherError;
+565:            return kOtherError;
+588:            return kOtherError;
+594:            return kOtherError;
+600:            return kOtherError;
+701:        savePageSlice(doc.get(), splashOut, pg, param_x, param_y, param_w, param_h, pg_w, pg_h, ppmFile);
+746:    return 0;
+>>> upstream Poppler manpage option lines
+70:page count
+71-.RE
+72-.RS
+--
+245:is \(aq\-\(aq , the output file will be written to standard output. Using standard output is not valid with image formats unless \-singlefile is used.
+246-If
+247-.IR output-file
+--
+318:Writes only the first page and does not add digits.
+319-.TP
+320-.BI \-r " number"
+321:Specifies the X and Y resolution, in pixels per inch of image files (or rasterized regions in vector output). The default is 150 PPI.
+322-.TP
+323-.BI \-rx " number"
+--
+589:Writes only the first page and does not add digits.
+590-.TP
+591-.BI \-r " number"
+592:Specifies the X and Y resolution, in DPI.  The default is 150 DPI.
+593-.TP
+594-.BI \-rx " number"
+--
+809:is \(aq\-\(aq, the text is sent to standard output.  If
+810-.I PDF-file
+811-is \(aq\-\(aq, it reads the PDF file from standard input.
+--
+836:Maintain (as best as possible) the original physical layout of the
+837:text.  The default is to \(oqundo\(cq physical layout (columns,
+838-hyphenation, etc.) and output the text in reading order.
+839-.TP
+--
+842:width (in points).  This forces physical layout mode.
+843-.TP
+844-.B \-raw
+--
+905:Don't insert page breaks (form feed characters) between pages.
+906-.TP
+907-.B \-urls
+>>> Poppler COPYING heading
+		    GNU GENERAL PUBLIC LICENSE

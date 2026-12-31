@@ -1,0 +1,64 @@
+{
+  "held": [
+    {
+      "file": "02-scan.pdf",
+      "reason": "incomplete_fields"
+    },
+    {
+      "file": "03-hybrid.pdf",
+      "reason": "incomplete_fields"
+    },
+    {
+      "file": "04-mismatch.pdf",
+      "invoice_id": "BP-4072",
+      "page": 1,
+      "reason": "amount_mismatch",
+      "route": "native",
+      "subtotal_cents": 37500,
+      "tax_cents": 3000,
+      "total_cents": 40499,
+      "vendor": "Beacon Parts"
+    },
+    {
+      "file": "06-duplicate-scan.pdf",
+      "reason": "incomplete_fields"
+    },
+    {
+      "file": "08-incomplete-scan.pdf",
+      "reason": "incomplete_fields"
+    }
+  ],
+  "ocr_pages": 0,
+  "ready": [
+    {
+      "file": "01-digital.pdf",
+      "invoice_id": "AL-1042",
+      "page": 1,
+      "route": "native",
+      "subtotal_cents": 120000,
+      "tax_cents": 9600,
+      "total_cents": 129600,
+      "vendor": "Alder Supply"
+    },
+    {
+      "file": "05-duplicate-digital.pdf",
+      "invoice_id": "BC-5016",
+      "page": 1,
+      "route": "native",
+      "subtotal_cents": 7275,
+      "tax_cents": 582,
+      "total_cents": 7857,
+      "vendor": "Birch Courier"
+    },
+    {
+      "file": "07-cover-and-invoice.pdf",
+      "invoice_id": "AL-1042",
+      "page": 2,
+      "route": "native",
+      "subtotal_cents": 42200,
+      "tax_cents": 3376,
+      "total_cents": 45576,
+      "vendor": "North Lamp"
+    }
+  ]
+}
