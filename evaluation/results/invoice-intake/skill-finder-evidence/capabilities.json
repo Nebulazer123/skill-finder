@@ -1,0 +1,88 @@
+{
+  "authorized_routes": [
+    "gitlab-source",
+    "homebrew-formula",
+    "local-execution",
+    "local-source",
+    "upstream-docs",
+    "upstream-release"
+  ],
+  "available_routes": [
+    "homebrew-formula",
+    "local-execution",
+    "local-source",
+    "upstream-docs",
+    "upstream-release"
+  ],
+  "boundary": "PDFs processed locally. External queries used public technical documentation only.",
+  "connected_routes": "conditional",
+  "cost": "No task charges.",
+  "engine_version": "1.4.0",
+  "inspected_skill": "skill-finder/1.4.0/skills/skill-finder/SKILL.md",
+  "installed": {
+    "git": [
+      "2.98.0",
+      "/opt/homebrew/bin/git"
+    ],
+    "pdfinfo": [
+      "26.12.0",
+      "/opt/homebrew/bin/pdfinfo"
+    ],
+    "pdftocairo": [
+      "26.12.0",
+      "/opt/homebrew/bin/pdftocairo"
+    ],
+    "pdftoppm": [
+      "26.12.0",
+      "/opt/homebrew/bin/pdftoppm"
+    ],
+    "pdftotext": [
+      "26.12.0",
+      "/opt/homebrew/bin/pdftotext"
+    ],
+    "python3": [
+      "3.15.3",
+      "/opt/homebrew/bin/python3"
+    ],
+    "rg": [
+      "16.0.0",
+      "Codex vendor binary on PATH"
+    ],
+    "swift": [
+      "6.4.4",
+      "/usr/bin/swift"
+    ],
+    "tessdata": [
+      "eng and osd listed",
+      "/opt/homebrew/share/tessdata"
+    ],
+    "tesseract": [
+      "5.5.6",
+      "/opt/homebrew/bin/tesseract"
+    ]
+  },
+  "local_essentials": {
+    "git": "/opt/homebrew/bin/git",
+    "python3": "/opt/homebrew/bin/python3",
+    "rg": "rg (Codex vendor binary on PATH)"
+  },
+  "not_resolved_on_path": [
+    "mutool",
+    "gs",
+    "ocrmypdf"
+  ],
+  "platform": "macOS 27.2.1 (26B131), arm64",
+  "python_imports_not_resolved": [
+    "pypdf",
+    "pypdfium2",
+    "fitz",
+    "pdfplumber",
+    "pdfminer",
+    "pytesseract",
+    "PIL",
+    "Quartz",
+    "Vision"
+  ],
+  "required_missing": [],
+  "setup": "Existing local executables; no installation, integration or account setup."
+}

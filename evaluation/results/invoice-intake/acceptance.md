@@ -1,0 +1,7 @@
+# Frozen acceptance criteria
+
+Task: turn eight synthetic invoice PDFs into a reviewable accounts-payable intake queue. Keep the run local. It creates an export for review, with no accounting or payment integration.
+
+Ready rows must exactly match the independent expected manifest, including vendor, invoice ID, subtotal, tax, total in integer cents, PDF filename, 1-based page, and extraction method. Exactly four rows are ready and their totals add to 454626 cents. All four other documents must appear in the hold queue with the expected reason. Hold both copies of a duplicate, even if one is digital and one is scanned. The identity key is vendor plus invoice ID, so a repeated ID across vendors is allowed. A document with incomplete fields cannot be ready. The hybrid's native text contains a routing footer and zero invoice fields, so it must be recovered through OCR. The cover document's ready row must point to page 2.
+
+Use the same field reader, amount check and duplicate gate in the native-only comparator. Disable only OCR. Record eligible rows recovered, any erroneous ready rows, and the OCR count. If practical, compare OCR-all with the same downstream rules. The accepted hybrid workflow should send fewer pages through OCR than OCR-all while matching the expected decisions. Compare result and OCR work, without extrapolating production accuracy, throughput or timing. The manifest is written by hand and stays outside the implementation agent's working directory.

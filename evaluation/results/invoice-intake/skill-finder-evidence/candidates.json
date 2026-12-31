@@ -1,0 +1,202 @@
+[
+  {
+    "aliases": [
+      "pdftotext + pdftoppm + tesseract",
+      "routed",
+      "workflow:structured-invoice-intake/routed"
+    ],
+    "availability": "installed",
+    "candidate_id": "workflow:structured-invoice-intake/routed",
+    "component_ids": [
+      "pkg:brew/poppler@26.12.0",
+      "pkg:brew/tesseract@5.5.6"
+    ],
+    "criteria": {
+      "adoption_adjacent": 0.5,
+      "capability_completeness": 1,
+      "freshness": 1,
+      "host_installability": 1,
+      "privacy_cost": 1,
+      "task_fit": 1,
+      "tests_verification": 0.9,
+      "trust_supply_chain": 0.7
+    },
+    "evidence_ids": [
+      "ev_e739d5236ce52899",
+      "ev_e93c26d8b6e96a14",
+      "ev_b534914dbe601589",
+      "ev_eb38566d71afdb56",
+      "ev_972bbc2c236d7ef9",
+      "ev_e9beaed0286dd235",
+      "ev_ce56b183995b30a9",
+      "ev_02615b4eb581cd87",
+      "ev_f71fef88ba8deac9",
+      "ev_199dfa5dcbae872a",
+      "ev_42473bdf585cf001",
+      "ev_b4e85aeed2187cf3",
+      "ev_b183983900aec4f1",
+      "ev_63ecc006710e5600"
+    ],
+    "reuse_lane": "Use",
+    "score": {
+      "confidence": 89.1,
+      "evidence_coverage": 85,
+      "fit_score": 93.0
+    },
+    "score_basis": "Editorial rubric ratings for fit and evidence. Counts of OCR work are reported separately.",
+    "setup": "No installation needed.",
+    "weights": {
+      "adoption_adjacent": 5,
+      "capability_completeness": 15,
+      "freshness": 10,
+      "host_installability": 10,
+      "privacy_cost": 5,
+      "task_fit": 30,
+      "tests_verification": 15,
+      "trust_supply_chain": 10
+    }
+  },
+  {
+    "aliases": [
+      "ocr-all",
+      "pdftoppm + tesseract on every page",
+      "workflow:structured-invoice-intake/ocr-all"
+    ],
+    "availability": "installed",
+    "candidate_id": "workflow:structured-invoice-intake/ocr-all",
+    "component_ids": [
+      "pkg:brew/poppler@26.12.0",
+      "pkg:brew/tesseract@5.5.6"
+    ],
+    "criteria": {
+      "adoption_adjacent": 0.5,
+      "capability_completeness": 1,
+      "freshness": 1,
+      "host_installability": 1,
+      "privacy_cost": 1,
+      "task_fit": 0.85,
+      "tests_verification": 0.9,
+      "trust_supply_chain": 0.7
+    },
+    "evidence_ids": [
+      "ev_e739d5236ce52899",
+      "ev_b534914dbe601589",
+      "ev_eb38566d71afdb56",
+      "ev_f71fef88ba8deac9",
+      "ev_199dfa5dcbae872a",
+      "ev_ef4da116e21ec9b0",
+      "ev_771a62fe2b4b1d89"
+    ],
+    "reuse_lane": "Use",
+    "score": {
+      "confidence": 87.1,
+      "evidence_coverage": 85,
+      "fit_score": 88.5
+    },
+    "score_basis": "Editorial rubric ratings for fit and evidence. Counts of OCR work are reported separately.",
+    "setup": "No installation needed.",
+    "weights": {
+      "adoption_adjacent": 5,
+      "capability_completeness": 15,
+      "freshness": 10,
+      "host_installability": 10,
+      "privacy_cost": 5,
+      "task_fit": 30,
+      "tests_verification": 15,
+      "trust_supply_chain": 10
+    }
+  },
+  {
+    "aliases": [
+      "native-only",
+      "pdftotext only",
+      "workflow:structured-invoice-intake/native-only"
+    ],
+    "availability": "installed",
+    "candidate_id": "workflow:structured-invoice-intake/native-only",
+    "component_ids": [
+      "pkg:brew/poppler@26.12.0"
+    ],
+    "criteria": {
+      "adoption_adjacent": 0.5,
+      "capability_completeness": 0.4,
+      "freshness": 1,
+      "host_installability": 1,
+      "privacy_cost": 1,
+      "task_fit": 0.45,
+      "tests_verification": 0.9,
+      "trust_supply_chain": 0.7
+    },
+    "evidence_ids": [
+      "ev_8db0ce73df8955ec",
+      "ev_e739d5236ce52899",
+      "ev_f71fef88ba8deac9",
+      "ev_898da3828db11271"
+    ],
+    "reuse_lane": "Use",
+    "score": {
+      "confidence": 77.6,
+      "evidence_coverage": 85,
+      "fit_score": 67.5
+    },
+    "score_basis": "Editorial rubric ratings for fit and evidence. Counts of OCR work are reported separately.",
+    "setup": "No installation needed.",
+    "weights": {
+      "adoption_adjacent": 5,
+      "capability_completeness": 15,
+      "freshness": 10,
+      "host_installability": 10,
+      "privacy_cost": 5,
+      "task_fit": 30,
+      "tests_verification": 15,
+      "trust_supply_chain": 10
+    }
+  },
+  {
+    "aliases": [
+      "pdftocairo + tesseract",
+      "workflow:structured-invoice-intake/cairo-renderer"
+    ],
+    "availability": "installed",
+    "candidate_id": "workflow:structured-invoice-intake/cairo-renderer",
+    "component_ids": [
+      "pkg:brew/poppler@26.12.0",
+      "pkg:brew/tesseract@5.5.6"
+    ],
+    "criteria": {
+      "adoption_adjacent": 0.5,
+      "capability_completeness": 0.55,
+      "freshness": 1,
+      "host_installability": 1,
+      "privacy_cost": 1,
+      "task_fit": 0.6,
+      "tests_verification": 0.5,
+      "trust_supply_chain": 0.7
+    },
+    "evidence_ids": [
+      "ev_b534914dbe601589",
+      "ev_f71fef88ba8deac9",
+      "ev_199dfa5dcbae872a",
+      "ev_73f982615af9e3c0",
+      "ev_bc27cbdf909a0c16"
+    ],
+    "reuse_lane": "Use",
+    "score": {
+      "confidence": 72.7,
+      "evidence_coverage": 70,
+      "fit_score": 68.2
+    },
+    "score_basis": "Editorial rubric ratings for fit and evidence. Counts of OCR work are reported separately.",
+    "setup": "No installation needed.",
+    "weights": {
+      "adoption_adjacent": 5,
+      "capability_completeness": 15,
+      "freshness": 10,
+      "host_installability": 10,
+      "privacy_cost": 5,
+      "task_fit": 30,
+      "tests_verification": 15,
+      "trust_supply_chain": 10
+    }
+  }
+]

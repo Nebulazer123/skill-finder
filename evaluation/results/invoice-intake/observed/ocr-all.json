@@ -1,0 +1,99 @@
+{
+  "held": [
+    {
+      "file": "04-mismatch.pdf",
+      "invoice_id": "BP-4072",
+      "page": 1,
+      "reason": "amount_mismatch",
+      "route": "ocr",
+      "subtotal_cents": 37500,
+      "tax_cents": 3000,
+      "total_cents": 40499,
+      "vendor": "Beacon Parts"
+    },
+    {
+      "duplicate_with": [
+        "06-duplicate-scan.pdf"
+      ],
+      "file": "05-duplicate-digital.pdf",
+      "invoice_id": "BC-5016",
+      "page": 1,
+      "reason": "duplicate",
+      "route": "ocr",
+      "subtotal_cents": 7275,
+      "tax_cents": 582,
+      "total_cents": 7857,
+      "vendor": "Birch Courier"
+    },
+    {
+      "duplicate_with": [
+        "05-duplicate-digital.pdf"
+      ],
+      "file": "06-duplicate-scan.pdf",
+      "invoice_id": "BC-5016",
+      "page": 1,
+      "reason": "duplicate",
+      "route": "ocr",
+      "subtotal_cents": 7275,
+      "tax_cents": 582,
+      "total_cents": 7857,
+      "vendor": "Birch Courier"
+    },
+    {
+      "file": "08-incomplete-scan.pdf",
+      "invoice_id": "XX-9603",
+      "missing_fields": [
+        "subtotal_cents",
+        "tax_cents",
+        "vendor"
+      ],
+      "page": 1,
+      "reason": "incomplete_fields",
+      "route": "ocr",
+      "total_cents": 9256
+    }
+  ],
+  "ocr_pages": 9,
+  "ready": [
+    {
+      "file": "01-digital.pdf",
+      "invoice_id": "AL-1042",
+      "page": 1,
+      "route": "ocr",
+      "subtotal_cents": 120000,
+      "tax_cents": 9600,
+      "total_cents": 129600,
+      "vendor": "Alder Supply"
+    },
+    {
+      "file": "02-scan.pdf",
+      "invoice_id": "HP-2047",
+      "page": 1,
+      "route": "ocr",
+      "subtotal_cents": 8750,
+      "tax_cents": 700,
+      "total_cents": 9450,
+      "vendor": "Harbor Print"
+    },
+    {
+      "file": "03-hybrid.pdf",
+      "invoice_id": "CO-3071",
+      "page": 1,
+      "route": "ocr",
+      "subtotal_cents": 250000,
+      "tax_cents": 20000,
+      "total_cents": 270000,
+      "vendor": "Cedar Office"
+    },
+    {
+      "file": "07-cover-and-invoice.pdf",
+      "invoice_id": "AL-1042",
+      "page": 2,
+      "route": "ocr",
+      "subtotal_cents": 42200,
+      "tax_cents": 3376,
+      "total_cents": 45576,
+      "vendor": "North Lamp"
+    }
+  ]
+}

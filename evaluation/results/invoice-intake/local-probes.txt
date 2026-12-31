@@ -1,0 +1,134 @@
+
+>>> LC_ALL=C pdfinfo fixtures/01-digital.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/01-digital.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['INVOICE\nVendor: Alder Supply\n\nInvoice ID: AL-1042\n\nSubtotal: $1,200.00\n\nTax: $96.00\n\nTotal: $1,296.00\n', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/01-digital.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Alder Supply
+Invoice ID: AL-1042
+Subtotal: $1,200.00
+Tax: $96.00
+
+Total: $1,296.00
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/02-scan.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/02-scan.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/02-scan.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Harbor Print
+Invoice ID: HP-2047
+Subtotal: $87.50
+Tax: $7.00
+
+Total: $94.50
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/03-hybrid.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/03-hybrid.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['Mailbox routing footer: Accounts Payable / Inbox 3\n', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/03-hybrid.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Cedar Office
+Invoice ID: CO-3071
+Subtotal: $2,500.00
+Tax: $200.00
+Total: $2,700.00
+Mailbox routing footer: Accounts Payable / Inbox 3
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/04-mismatch.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/04-mismatch.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['INVOICE\nVendor: Beacon Parts\n\nInvoice ID: BP-4072\n\nSubtotal: $375.00\n\nTax: $30.00\n\nTotal: $404.99\n', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/04-mismatch.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Beacon Parts
+Invoice ID: BP-4072
+Subtotal: $375.00
+Tax: $30.00
+
+Total: $404.99
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/05-duplicate-digital.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/05-duplicate-digital.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['INVOICE\nVendor: Birch Courier\n\nInvoice ID: BC-5016\n\nSubtotal: $72.75\n\nTax: $5.82\n\nTotal: $78.57\n', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/05-duplicate-digital.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Birch Courier
+Invoice ID: BC-5016
+Subtotal: $72.75
+
+Tax: $5.82
+
+Total: $78.57
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/06-duplicate-scan.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/06-duplicate-scan.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/06-duplicate-scan.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+
+Vendor: Birch Courier
+Invoice ID: BC-5016
+Subtotal: $72.75
+
+Tax: $5.82
+
+Total: $78.57
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/07-cover-and-invoice.pdf | rg "^(Pages|Page size):"
+Pages:           2
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/07-cover-and-invoice.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['Internal routing slip\nOperations intake batch\n', 'INVOICE\nVendor: North Lamp\n\nInvoice ID: AL-1042\n\nSubtotal: $422.00\n\nTax: $33.76\n\nTotal: $455.76\n', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/07-cover-and-invoice.pdf | tesseract stdin stdout -l eng --psm 6
+Internal routing slip
+Operations intake batch
+Pipeline exit 0
+>>> pdftoppm -f 2 -l 2 -r 300 -singlefile -png fixtures/07-cover-and-invoice.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: North Lamp
+Invoice ID: AL-1042
+Subtotal: $422.00
+Tax: $33.76
+
+Total: $455.76
+Pipeline exit 0
+
+>>> LC_ALL=C pdfinfo fixtures/08-incomplete-scan.pdf | rg "^(Pages|Page size):"
+Pages:           1
+Page size:       612 x 792 pts (letter)
+>>> pdftotext -layout -enc UTF-8 fixtures/08-incomplete-scan.pdf - | python3 -c 'import sys; print(repr(sys.stdin.read().split(chr(12))))'
+['', '']
+>>> pdftoppm -f 1 -l 1 -r 300 -singlefile -png fixtures/08-incomplete-scan.pdf | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Department Copy
+Invoice ID: XX-9603
+Total: $92.56
+Pipeline exit 0
+
+>>> pdftocairo -f 1 -l 1 -r 300 -singlefile -png fixtures/03-hybrid.pdf - | tesseract stdin stdout -l eng --psm 6
+INVOICE
+Vendor: Cedar Office
+Invoice ID: CO-3071
+Subtotal: $2,500.00
+Tax: $200.00
+Total: $2,700.00
+Mailbox routing footer: Accounts Payable / Inbox 3
+Pipeline exit 0

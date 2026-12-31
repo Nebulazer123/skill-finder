@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-31T01:41:14Z",
+  "confidence": 89.1,
+  "confidence_basis": "Skill Finder rubric judgment for the bounded fixture decision.",
+  "decision_phase": "before intake.py implementation",
+  "decision_recorded_at": "2026-12-31T01:42:51.661178+00:00",
+  "depth": "deep",
+  "engine_version": "1.4.0",
+  "outputs": {
+    "native-only": "observed/native-only.json",
+    "ocr-all": "observed/ocr-all.json",
+    "routed": "observed/routed.json"
+  },
+  "planning": {
+    "fixture_handling": {
+      "meets_route_floor": true,
+      "selected_route_ids": [
+        "local-source",
+        "local-execution"
+      ],
+      "setup_blocks": [],
+      "unresolved_requirements": []
+    },
+    "public_tool_evidence": {
+      "meets_route_floor": true,
+      "selected_route_ids": [
+        "local-source",
+        "local-execution",
+        "upstream-docs",
+        "upstream-release",
+        "homebrew-formula"
+      ],
+      "setup_blocks": [],
+      "unresolved_requirements": []
+    }
+  },
+  "schema_version": "1.0",
+  "selected_routes": [
+    "local-source",
+    "local-execution",
+    "upstream-docs",
+    "upstream-release",
+    "homebrew-formula"
+  ],
+  "supporting_artifacts": [
+    "local-probes.txt",
+    "upstream-poppler.txt",
+    "verification.txt"
+  ],
+  "task_digest": "ffbb8251e2448452101c1d7e1d8a541bf4d24acb0d2d4f61a6da02ad81d787fd",
+  "verification_completed_at": "2026-12-31T01:47:29.340319+00:00"
+}
